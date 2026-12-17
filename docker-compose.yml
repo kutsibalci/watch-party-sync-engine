@@ -40,8 +40,11 @@ services:
       timeout: 3s
       retries: 20
 
+  # MinIO'nun kendi imajları Docker Hub ve quay.io'dan kaldırıldı. Silo, aynı
+  # protokolü ve MINIO_* ayarlarını koruyan, bakımı süren açık kaynak çatalı.
+  # Sürüm sabit: "latest" habersiz değişmesin.
   minio:
-    image: minio/minio:latest
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     restart: unless-stopped
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
@@ -60,7 +63,7 @@ services:
 
   # Tek seferlik: bucket'ı oluşturur ve HLS segmentleri için okuma izni verir
   minio-init:
-    image: minio/mc:latest
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z   # mc istemcisi imajın içinde
     depends_on:
       minio:
         condition: service_healthy
